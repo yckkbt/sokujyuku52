@@ -3,40 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Unit 52 - Organic Food</title>
+<title>Unit 52 - Know Your Country and Culture</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Lato:wght@400;700;900&display=swap');
-  :root {
-    --blue: #1a4fa0; --orange: #e8630a; --green: #1a7a3c;
-    --light-blue: #e8f0fb; --border: #e0e4ea; --bg: #f0f2f5;
-  }
+  :root { --blue: #1a4fa0; --orange: #e8630a; --green: #1a7a3c; --light-blue: #e8f0fb; --border: #e0e4ea; --bg: #f0f2f5; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Noto Sans JP', sans-serif; background: var(--bg); color: #222; }
-
   .header { background: var(--blue); color: white; padding: 20px 24px 16px; }
   .header-top { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
   .unit-badge { background: var(--orange); color: white; font-family: 'Lato', sans-serif; font-weight: 900; font-size: 13px; padding: 3px 10px; border-radius: 20px; }
-  .header h1 { font-size: 20px; font-weight: 900; }
+  .header h1 { font-size: 18px; font-weight: 900; }
   .header-sub { font-size: 13px; opacity: 0.75; margin-top: 2px; }
   .header-bar { height: 4px; background: var(--orange); }
-
-  /* Steps nav */
   .steps-nav { background: white; border-bottom: 1px solid var(--border); display: flex; overflow-x: auto; }
   .step-btn { flex: 1; min-width: 80px; padding: 12px 8px; border: none; background: none; font-family: 'Noto Sans JP', sans-serif; font-size: 12px; font-weight: 700; color: #888; cursor: pointer; border-bottom: 3px solid transparent; transition: all 0.2s; white-space: nowrap; }
   .step-btn.active { color: var(--blue); border-bottom-color: var(--blue); }
   .step-btn:hover { background: var(--light-blue); }
-
   .step-content { display: none; max-width: 720px; margin: 0 auto; padding: 24px 20px 60px; }
   .step-content.active { display: block; }
-
-  /* Step 1 */
   .listen-card { background: white; border-radius: 12px; border: 1px solid var(--border); padding: 28px 24px; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
   .listen-icon { font-size: 48px; margin-bottom: 12px; }
   .listen-title { font-size: 18px; font-weight: 900; margin-bottom: 6px; }
   .listen-sub { font-size: 13px; color: #888; margin-bottom: 20px; }
   audio { width: 100%; margin-top: 8px; }
-
-  /* Step 2 */
   .para-card { background: white; border-radius: 12px; border: 1px solid var(--border); padding: 24px; margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
   .para-num { display: inline-block; background: var(--blue); color: white; font-family: 'Lato', sans-serif; font-weight: 900; font-size: 12px; padding: 2px 10px; border-radius: 20px; margin-bottom: 12px; }
   .para-en { font-family: 'Lato', sans-serif; font-size: 15px; line-height: 1.9; color: #1a1a1a; margin-bottom: 14px; }
@@ -48,7 +37,7 @@
   .vocab-en { font-family: 'Lato', sans-serif; font-weight: 700; color: var(--blue); }
   .idiom-box { background: #fff8f0; border-left: 3px solid var(--orange); border-radius: 0 8px 8px 0; padding: 10px 14px; margin-bottom: 12px; }
   .idiom-title { font-size: 11px; font-weight: 700; color: var(--orange); margin-bottom: 4px; }
-  .idiom-item { font-size: 13px; color: #333; }
+  .idiom-item { font-size: 13px; color: #333; margin-bottom: 2px; }
   .grammar-box { background: #f0f7f0; border-left: 3px solid var(--green); border-radius: 0 8px 8px 0; padding: 10px 14px; margin-bottom: 12px; }
   .grammar-title { font-size: 11px; font-weight: 700; color: var(--green); margin-bottom: 4px; }
   .grammar-item { font-size: 13px; color: #333; }
@@ -56,8 +45,6 @@
   .check-q-title { font-weight: 700; font-size: 12px; color: #555; margin-bottom: 6px; }
   details summary { cursor: pointer; color: var(--blue); font-size: 12px; font-weight: 700; margin-top: 6px; }
   details p { margin-top: 6px; font-size: 13px; color: #333; }
-
-  /* Step 3 Quiz */
   .quiz-header { background: white; border-radius: 12px; border: 1px solid var(--border); padding: 20px 24px; margin-bottom: 16px; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
   .quiz-header h2 { font-size: 17px; font-weight: 900; margin-bottom: 4px; }
   .quiz-header p { font-size: 13px; color: #888; }
@@ -77,8 +64,6 @@
   .result-score { font-family: 'Lato', sans-serif; font-size: 48px; font-weight: 900; color: var(--blue); }
   .result-msg { font-size: 15px; font-weight: 700; margin: 8px 0 16px; }
   .retry-btn { background: var(--orange); color: white; border: none; border-radius: 8px; padding: 12px 28px; font-size: 14px; font-weight: 700; cursor: pointer; font-family: 'Noto Sans JP', sans-serif; }
-
-  /* Step 4 Flashcards */
   .fc-header { text-align: center; margin-bottom: 20px; }
   .fc-header h2 { font-size: 17px; font-weight: 900; margin-bottom: 4px; }
   .fc-header p { font-size: 13px; color: #888; }
@@ -92,8 +77,8 @@
   .card-front { background: var(--blue); color: white; }
   .card-back { background: white; border: 2px solid var(--blue); transform: rotateY(180deg); }
   .card-label { font-size: 11px; font-weight: 700; opacity: 0.7; margin-bottom: 8px; letter-spacing: 0.08em; }
-  .card-main { font-family: 'Lato', sans-serif; font-size: 26px; font-weight: 900; text-align: center; }
-  .card-back .card-main { color: var(--blue); font-size: 20px; }
+  .card-main { font-family: 'Lato', sans-serif; font-size: 22px; font-weight: 900; text-align: center; }
+  .card-back .card-main { color: var(--blue); font-size: 18px; }
   .card-sub { font-size: 13px; margin-top: 8px; opacity: 0.85; text-align: center; }
   .card-back .card-sub { color: #555; }
   .card-hint { font-size: 12px; opacity: 0.6; margin-top: 12px; }
@@ -110,18 +95,13 @@
 </style>
 </head>
 <body>
-
 <div class="header">
   <div class="header-top">
     <span class="unit-badge">UNIT 52</span>
-    <div>
-      <h1>Organic Food</h1>
-      <div class="header-sub">オーガニック食品</div>
-    </div>
+    <div><h1>Know Your Country and Culture</h1><div class="header-sub">自分の国と文化を知る</div></div>
   </div>
 </div>
 <div class="header-bar"></div>
-
 <div class="steps-nav">
   <button class="step-btn active" onclick="showStep(1)">Step 1<br>聞く</button>
   <button class="step-btn" onclick="showStep(2)">Step 2<br>読む</button>
@@ -129,7 +109,6 @@
   <button class="step-btn" onclick="showStep(4)">Step 4<br>熟語</button>
 </div>
 
-<!-- STEP 1 -->
 <div class="step-content active" id="step1">
   <div class="listen-card">
     <div class="listen-icon">🎧</div>
@@ -139,207 +118,180 @@
   </div>
 </div>
 
-<!-- STEP 2 -->
 <div class="step-content" id="step2">
 
-  <!-- Paragraph 1 -->
   <div class="para-card">
     <span class="para-num">Paragraph 1</span>
-    <div class="para-en">
-      Nowadays, organic food has become very popular. At supermarkets, we often see vegetables and fruits labeled "organic." But what does this mean exactly? Organic foods are grown without artificial fertilizers or pesticides. Instead, natural fertilizers such as compost are used to enrich the soil. In addition, to prevent pest damage, biological pest control methods are used rather than chemical pesticides.
-    </div>
-    <div class="para-ja">
-      近年、オーガニック食品が非常に人気になっています。スーパーマーケットでは、「オーガニック」と表示された野菜や果物をよく見かけます。しかし、これは正確にはどういう意味でしょうか。オーガニック食品は、人工肥料や農薬を使わずに栽培されます。代わりに、土壌を豊かにするためにコンポストなどの天然肥料が使用されます。さらに、害虫被害を防ぐために、化学農薬ではなく生物学的防除法が用いられます。
-    </div>
+    <div class="para-en">If you happened to be in a situation in which you were confronted with the question, "What is Japan like?" how would you answer? Do a couple of things come to mind immediately, or do you need some time to figure out what to say? How well do you know your country, and is what you know up to date?</div>
+    <div class="para-ja">もしあなたが「日本はどんな国ですか？」という質問に直面するような状況にたまたまなったとしたら、どう答えるでしょうか。いくつかのことがすぐに思い浮かぶでしょうか、それとも何を言おうかを考えるのに少し時間が必要でしょうか。あなたは自分の国をどの程度知っており、またその知識は最新のものでしょうか。</div>
     <div class="vocab-box">
       <div class="vocab-title">📝 語句・表現</div>
-      <div class="vocab-item"><span class="vocab-en">organic</span> — 有機の、オーガニックの</div>
-      <div class="vocab-item"><span class="vocab-en">labeled</span> — ラベルが貼られた</div>
-      <div class="vocab-item"><span class="vocab-en">artificial fertilizer</span> — 人工肥料</div>
-      <div class="vocab-item"><span class="vocab-en">pesticide</span> — 農薬</div>
-      <div class="vocab-item"><span class="vocab-en">compost</span> — コンポスト（堆肥）</div>
-      <div class="vocab-item"><span class="vocab-en">enrich</span> — 豊かにする</div>
-      <div class="vocab-item"><span class="vocab-en">pest damage</span> — 害虫被害</div>
-      <div class="vocab-item"><span class="vocab-en">biological pest control</span> — 生物学的防除法</div>
+      <div class="vocab-item"><span class="vocab-en">come to mind</span> — 思い浮かぶ</div>
+      <div class="vocab-item"><span class="vocab-en">immediately</span> — すぐに</div>
+      <div class="vocab-item"><span class="vocab-en">up to date</span> — 最新の；現代的な</div>
     </div>
     <div class="idiom-box">
       <div class="idiom-title">🔑 重要熟語</div>
-      <div class="idiom-item"><span class="vocab-en">rather than ~</span> — 〜よりもむしろ</div>
-      <div class="idiom-item"><span class="vocab-en">in addition</span> — さらに、加えて</div>
+      <div class="idiom-item"><span class="vocab-en">happen to do</span> — たまたま〜する；偶然〜する</div>
+      <div class="idiom-item"><span class="vocab-en">be confronted with ~</span> — 〜に直面している</div>
+      <div class="idiom-item"><span class="vocab-en">a couple of ~</span> — 2、3の；いくつかの</div>
+      <div class="idiom-item"><span class="vocab-en">figure out ~</span> — 〜を考え出す；〜を理解する</div>
+      <div class="idiom-item"><span class="vocab-en">up to date</span> — 最新の；現代的な</div>
+    </div>
+    <div class="grammar-box">
+      <div class="grammar-title">📖 文法ポイント</div>
+      <div class="grammar-item"><strong>is what you know up to date?</strong><br>疑問文の語順を平叙文に戻すと「what you know is up to date」。whatは関係代名詞で「あなたが知っていること」。</div>
     </div>
     <div class="check-q">
       <div class="check-q-title">🤔 内容確認</div>
-      オーガニック食品はどのように栽培されますか？
-      <details><summary>答えを見る</summary><p>人工肥料や農薬を使わず、天然肥料（コンポスト）と生物学的防除法を用いて栽培される。</p></details>
+      筆者が第1段落で問いかけていることは何ですか？
+      <details><summary>答えを見る</summary><p>日本についての質問に答えられるか、自国について十分に・最新の知識を持っているか。</p></details>
     </div>
   </div>
 
-  <!-- Paragraph 2 -->
   <div class="para-card">
     <span class="para-num">Paragraph 2</span>
-    <div class="para-en">
-      What are the advantages of organic food? First, it is better for the environment. Since organic farming does not use chemical fertilizers or pesticides, it prevents water and soil pollution. It also helps maintain biodiversity because it does not harm insects and other living things. Second, many people believe that organic food tastes better than regular food. Moreover, some studies suggest that organic food may contain more nutrients.
-    </div>
-    <div class="para-ja">
-      オーガニック食品の利点は何でしょうか。第一に、環境に優しいということです。オーガニック農業は化学肥料や農薬を使用しないため、水質汚染や土壌汚染を防ぎます。また、昆虫やその他の生き物を傷つけないため、生物多様性の維持にも役立ちます。第二に、多くの人々がオーガニック食品は普通の食品よりも味が良いと信じています。さらに、いくつかの研究では、オーガニック食品にはより多くの栄養素が含まれている可能性があることが示唆されています。
-    </div>
+    <div class="para-en">It is one thing to visit a foreign country on vacation, but starting a new life there is quite another. That is why many Japanese people learn the language spoken in the country they move to. However, they are often not ready for questions about their own country, because they have not prepared for that. To their surprise, they may be unable to answer.</div>
+    <div class="para-ja">海外のある国を休暇で訪れるのと、そこで新生活を始めるというのはまったくの別物です。そのため、多くの日本人が引っ越し先の国で話される言語を学びます。しかし、自分自身の国に関する質問に対しては備えができていないことが多いです。その準備をしてこなかったためです。場合によっては答えられないこともあり、自分でも驚いてしまうのです。</div>
     <div class="vocab-box">
       <div class="vocab-title">📝 語句・表現</div>
-      <div class="vocab-item"><span class="vocab-en">advantage</span> — 利点、メリット</div>
-      <div class="vocab-item"><span class="vocab-en">organic farming</span> — 有機農業</div>
-      <div class="vocab-item"><span class="vocab-en">pollution</span> — 汚染</div>
-      <div class="vocab-item"><span class="vocab-en">biodiversity</span> — 生物多様性</div>
-      <div class="vocab-item"><span class="vocab-en">nutrients</span> — 栄養素</div>
+      <div class="vocab-item"><span class="vocab-en">quite another</span> — まったく別のこと</div>
+      <div class="vocab-item"><span class="vocab-en">to one's surprise</span> — 〜が驚いたことに</div>
     </div>
     <div class="idiom-box">
       <div class="idiom-title">🔑 重要熟語</div>
-      <div class="idiom-item"><span class="vocab-en">First, ... Second, ...</span> — 第一に…第二に…</div>
-      <div class="idiom-item"><span class="vocab-en">moreover</span> — さらに、その上</div>
+      <div class="idiom-item"><span class="vocab-en">It is one thing to A, but B is quite another.</span> — AとBはまったく別のことだ</div>
+      <div class="idiom-item"><span class="vocab-en">be ready for ~</span> — 〜の準備ができている</div>
     </div>
     <div class="grammar-box">
       <div class="grammar-title">📖 文法ポイント</div>
-      <div class="grammar-item"><strong>Since SV, SV</strong> — 「〜なので」理由を表す接続詞。<br>例: Since organic farming does not use chemicals, it prevents pollution.</div>
+      <div class="grammar-item"><strong>It is one thing to visit a foreign country on vacation, but starting a new life there is quite another.</strong><br>「A is one thing, but B is quite another.」（AとBはまったく異なる）の構文。Aが形式主語のitで始まっている。</div>
     </div>
     <div class="check-q">
       <div class="check-q-title">🤔 内容確認</div>
-      オーガニック農業が生物多様性の維持に役立つ理由は？
-      <details><summary>答えを見る</summary><p>化学農薬を使わないため、昆虫やその他の生き物を傷つけないから。</p></details>
+      海外に移住した日本人が自国の質問に答えられない理由は？
+      <details><summary>答えを見る</summary><p>移住先の言語は学んでも、自国について答える準備をしていないから。</p></details>
     </div>
   </div>
 
-  <!-- Paragraph 3 -->
   <div class="para-card">
     <span class="para-num">Paragraph 3</span>
-    <div class="para-en">
-      On the other hand, there are some disadvantages to organic food. The biggest problem is that it is more expensive than regular food. This is because organic farming requires more labor and time. Since chemical pesticides are not used, farmers have to spend more time controlling pests. As a result, not everyone can afford to buy organic food. Another problem is that organic food tends to spoil faster because no preservatives are added.
-    </div>
-    <div class="para-ja">
-      一方で、オーガニック食品にはいくつかの欠点もあります。最大の問題は、普通の食品よりも高価であることです。これは、有機農業にはより多くの労力と時間が必要だからです。化学農薬が使用されないため、農家は害虫の管理により多くの時間を費やさなければなりません。その結果、誰もがオーガニック食品を買える余裕があるわけではありません。もう一つの問題は、防腐剤が添加されていないため、オーガニック食品は腐りやすい傾向があることです。
-    </div>
+    <div class="para-en">Just as we are interested in learning about foreign countries and their people, the people in those countries want to know more about Japan too. In return for answering questions about their country, they would like to know how Japan differs from their country. In fact, only when we understand our own country well can we be sensitive to these differences. It is not until we achieve this sensitivity that we are able to appreciate other cultures properly. Only then can we focus on becoming true global citizens.</div>
+    <div class="para-ja">私たちが外国やその国の人たちについて学ぶことに関心を抱くのとまったく同じように、その人たちもまた、日本についてもっと知りたいと思っています。彼らは自国に関する質問に答えるのと引き換えに、日本が自分の国とどう違うのかを知りたがるでしょう。事実、私たちは自国について十分に知ることで初めてこうした違いに敏感になることができます。この感受性を身につけて初めて、異文化を正しく理解できるのです。そうしてやっと、真のグローバル市民になることに集中できるのです。</div>
     <div class="vocab-box">
       <div class="vocab-title">📝 語句・表現</div>
-      <div class="vocab-item"><span class="vocab-en">disadvantage</span> — 欠点、デメリット</div>
-      <div class="vocab-item"><span class="vocab-en">labor</span> — 労働、労力</div>
-      <div class="vocab-item"><span class="vocab-en">afford to ~</span> — 〜する余裕がある</div>
-      <div class="vocab-item"><span class="vocab-en">spoil</span> — 腐る、傷む</div>
-      <div class="vocab-item"><span class="vocab-en">preservative</span> — 防腐剤</div>
+      <div class="vocab-item"><span class="vocab-en">sensitive</span> — 敏感な；感受性のある</div>
+      <div class="vocab-item"><span class="vocab-en">sensitivity</span> — 感受性；敏感さ</div>
+      <div class="vocab-item"><span class="vocab-en">appreciate</span> — 〜を正しく理解する；〜を鑑賞する</div>
+      <div class="vocab-item"><span class="vocab-en">properly</span> — 適切に；正しく</div>
+      <div class="vocab-item"><span class="vocab-en">global citizen</span> — グローバル市民</div>
     </div>
     <div class="idiom-box">
       <div class="idiom-title">🔑 重要熟語</div>
-      <div class="idiom-item"><span class="vocab-en">on the other hand</span> — 一方で</div>
-      <div class="idiom-item"><span class="vocab-en">as a result</span> — その結果</div>
-      <div class="idiom-item"><span class="vocab-en">tend to ~</span> — 〜する傾向がある</div>
+      <div class="idiom-item"><span class="vocab-en">just as ~</span> — 〜とまったく同じように</div>
+      <div class="idiom-item"><span class="vocab-en">in return for ~</span> — 〜のお返しに；〜と引き換えに</div>
+      <div class="idiom-item"><span class="vocab-en">differ from ~</span> — 〜と異なる</div>
+      <div class="idiom-item"><span class="vocab-en">in fact</span> — 実は；事実</div>
+      <div class="idiom-item"><span class="vocab-en">it is not until ~ that ...</span> — 〜して初めて…する</div>
+      <div class="idiom-item"><span class="vocab-en">focus on ~</span> — 〜に集中する；〜に焦点を当てる</div>
     </div>
     <div class="grammar-box">
       <div class="grammar-title">📖 文法ポイント</div>
-      <div class="grammar-item"><strong>not everyone can ~</strong> — 「誰もが〜できるわけではない」部分否定の表現。</div>
+      <div class="grammar-item"><strong>only when we understand our own country well can we be sensitive to these differences.</strong><br>否定の意味を含む「only when」が文頭に出ることで倒置が起こる。通常の語順は「we can be sensitive ... only when we understand ...」。</div>
     </div>
     <div class="check-q">
       <div class="check-q-title">🤔 内容確認</div>
-      オーガニック食品が高価な理由は何ですか？
-      <details><summary>答えを見る</summary><p>化学農薬を使わないため害虫管理に多くの労力と時間がかかるから。</p></details>
+      異文化を正しく理解するために必要なことは？
+      <details><summary>答えを見る</summary><p>まず自国について十分に知り、違いへの感受性を身につけること。</p></details>
     </div>
   </div>
 
-  <!-- Paragraph 4 -->
   <div class="para-card">
     <span class="para-num">Paragraph 4</span>
-    <div class="para-en">
-      Despite these disadvantages, the demand for organic food is growing worldwide. People are becoming more aware of the importance of health and environmental issues. Some governments are supporting organic farming by providing subsidies to farmers. If organic farming becomes more widespread, the price of organic food may decrease, making it more accessible to everyone. Perhaps in the future, organic food will become the standard rather than the exception.
-    </div>
-    <div class="para-ja">
-      これらの欠点にもかかわらず、オーガニック食品の需要は世界中で高まっています。人々は健康や環境問題の重要性についてより意識するようになっています。一部の政府は農家に補助金を提供することで有機農業を支援しています。もし有機農業がより普及すれば、オーガニック食品の価格が下がり、誰もがより手に入れやすくなるかもしれません。おそらく将来、オーガニック食品は例外ではなく標準となるでしょう。
-    </div>
+    <div class="para-en">Meanwhile, learn as many interesting facts about your own country as you can, in case you need to introduce Japan to foreigners. For example, Japan is famous for its world-class train systems, which many think highly of. You can impress foreigners if you are able to explain in English why the trains arrive precisely on schedule.</div>
+    <div class="para-ja">それまでは、海外の人に日本について紹介しなければならなくなった場合に備えて、自分の国に関する興味深い事実をなるべく多く学んでおこう。例えば、日本は世界有数の鉄道システムを誇ることで有名であり、多くの人がそのことを高く評価しています。なぜ電車がきっかり定刻通りに到着するのかを英語で説明できれば、海外の人を感心させることができるでしょう。</div>
     <div class="vocab-box">
       <div class="vocab-title">📝 語句・表現</div>
-      <div class="vocab-item"><span class="vocab-en">despite ~</span> — 〜にもかかわらず</div>
-      <div class="vocab-item"><span class="vocab-en">demand</span> — 需要</div>
-      <div class="vocab-item"><span class="vocab-en">aware of ~</span> — 〜に気づいている</div>
-      <div class="vocab-item"><span class="vocab-en">subsidy</span> — 補助金</div>
-      <div class="vocab-item"><span class="vocab-en">widespread</span> — 広く普及した</div>
-      <div class="vocab-item"><span class="vocab-en">accessible</span> — 入手しやすい</div>
-      <div class="vocab-item"><span class="vocab-en">exception</span> — 例外</div>
+      <div class="vocab-item"><span class="vocab-en">meanwhile</span> — その間；それまでは</div>
+      <div class="vocab-item"><span class="vocab-en">world-class</span> — 世界クラスの；世界有数の</div>
+      <div class="vocab-item"><span class="vocab-en">impress</span> — 〜に感銘（印象）を与える</div>
+      <div class="vocab-item"><span class="vocab-en">precisely</span> — 正確に；きっかり</div>
     </div>
     <div class="idiom-box">
       <div class="idiom-title">🔑 重要熟語</div>
-      <div class="idiom-item"><span class="vocab-en">be aware of ~</span> — 〜を意識している</div>
-      <div class="idiom-item"><span class="vocab-en">rather than ~</span> — 〜よりもむしろ</div>
+      <div class="idiom-item"><span class="vocab-en">in case ~</span> — 〜に備えて；〜した場合に</div>
+      <div class="idiom-item"><span class="vocab-en">be famous for ~</span> — 〜で有名である</div>
+      <div class="idiom-item"><span class="vocab-en">think highly of ~</span> — 〜を高く評価する；〜を重視する</div>
+      <div class="idiom-item"><span class="vocab-en">on schedule</span> — 予定通りに</div>
     </div>
     <div class="grammar-box">
       <div class="grammar-title">📖 文法ポイント</div>
-      <div class="grammar-item"><strong>making it more accessible</strong> — 分詞構文。前の文の結果を表す。<br>「（その結果）〜をより手に入れやすくする」</div>
+      <div class="grammar-item"><strong>learn as many interesting facts about your own country as you can</strong><br>「as many ~ as you can」で「できるだけ多くの〜」。as many ~ as possible と同じ意味。</div>
     </div>
     <div class="check-q">
       <div class="check-q-title">🤔 内容確認</div>
-      オーガニック食品の価格が下がる可能性があるのはなぜですか？
-      <details><summary>答えを見る</summary><p>有機農業がより普及すれば（政府の補助金支援もあり）、価格が下がると考えられているから。</p></details>
+      日本の鉄道について筆者が挙げる例は何ですか？
+      <details><summary>答えを見る</summary><p>世界有数の鉄道システムで、電車が定刻通りに到着することを英語で説明できると外国人を感心させられる。</p></details>
     </div>
   </div>
 
 </div>
 
-<!-- STEP 3 Quiz -->
 <div class="step-content" id="step3">
   <div class="quiz-header">
     <h2>📝 内容確認クイズ</h2>
     <p>本文の内容について答えよう（全5問）</p>
   </div>
-
   <div class="quiz-card" id="q1">
-    <div class="quiz-q"><span class="quiz-num">Q1.</span> オーガニック食品の栽培で使われるものはどれですか？</div>
+    <div class="quiz-q"><span class="quiz-num">Q1.</span> 「happen to do」の意味は？</div>
     <div class="options">
-      <button class="opt-btn" onclick="answer(this,'q1',false)">① 化学農薬</button>
-      <button class="opt-btn" onclick="answer(this,'q1',false)">② 人工肥料</button>
-      <button class="opt-btn" onclick="answer(this,'q1',true)">③ コンポスト（天然肥料）</button>
-      <button class="opt-btn" onclick="answer(this,'q1',false)">④ 防腐剤</button>
+      <button class="opt-btn" onclick="answer(this,'q1',false)">① 〜するつもりだ</button>
+      <button class="opt-btn" onclick="answer(this,'q1',true)">② たまたま〜する；偶然〜する</button>
+      <button class="opt-btn" onclick="answer(this,'q1',false)">③ 〜するべきだ</button>
+      <button class="opt-btn" onclick="answer(this,'q1',false)">④ 〜しなければならない</button>
     </div>
     <div class="feedback" id="q1-feedback"></div>
   </div>
-
   <div class="quiz-card" id="q2">
-    <div class="quiz-q"><span class="quiz-num">Q2.</span> オーガニック農業が環境に良い理由として正しいものはどれですか？</div>
+    <div class="quiz-q"><span class="quiz-num">Q2.</span> 海外移住した日本人が自国の質問に驚くのはなぜですか？</div>
     <div class="options">
-      <button class="opt-btn" onclick="answer(this,'q2',false)">① 生産コストが安い</button>
-      <button class="opt-btn" onclick="answer(this,'q2',true)">② 水質・土壌汚染を防ぎ、生物多様性を守る</button>
-      <button class="opt-btn" onclick="answer(this,'q2',false)">③ 食品の保存期間が長い</button>
-      <button class="opt-btn" onclick="answer(this,'q2',false)">④ 大量生産が可能</button>
+      <button class="opt-btn" onclick="answer(this,'q2',false)">① 日本語を忘れてしまうから</button>
+      <button class="opt-btn" onclick="answer(this,'q2',true)">② 自国について答える準備をしていないから</button>
+      <button class="opt-btn" onclick="answer(this,'q2',false)">③ 外国語が話せないから</button>
+      <button class="opt-btn" onclick="answer(this,'q2',false)">④ 質問が難しすぎるから</button>
     </div>
     <div class="feedback" id="q2-feedback"></div>
   </div>
-
   <div class="quiz-card" id="q3">
-    <div class="quiz-q"><span class="quiz-num">Q3.</span> オーガニック食品が高価な主な理由は何ですか？</div>
+    <div class="quiz-q"><span class="quiz-num">Q3.</span> 「it is not until ~ that ...」の意味は？</div>
     <div class="options">
-      <button class="opt-btn" onclick="answer(this,'q3',false)">① 輸送コストが高いから</button>
-      <button class="opt-btn" onclick="answer(this,'q3',false)">② 政府が税金をかけているから</button>
-      <button class="opt-btn" onclick="answer(this,'q3',true)">③ 農薬を使わないため、害虫管理に多くの労力と時間がかかるから</button>
-      <button class="opt-btn" onclick="answer(this,'q3',false)">④ 輸入品が多いから</button>
+      <button class="opt-btn" onclick="answer(this,'q3',false)">① 〜するまでは…しない</button>
+      <button class="opt-btn" onclick="answer(this,'q3',true)">② 〜して初めて…する</button>
+      <button class="opt-btn" onclick="answer(this,'q3',false)">③ 〜する前に…する</button>
+      <button class="opt-btn" onclick="answer(this,'q3',false)">④ 〜するときはいつも…する</button>
     </div>
     <div class="feedback" id="q3-feedback"></div>
   </div>
-
   <div class="quiz-card" id="q4">
-    <div class="quiz-q"><span class="quiz-num">Q4.</span> 防腐剤が入っていないオーガニック食品の問題点は何ですか？</div>
+    <div class="quiz-q"><span class="quiz-num">Q4.</span> 本文で挙げられている日本の誇れる例は何ですか？</div>
     <div class="options">
-      <button class="opt-btn" onclick="answer(this,'q4',false)">① 味が悪い</button>
-      <button class="opt-btn" onclick="answer(this,'q4',true)">② 腐りやすい</button>
-      <button class="opt-btn" onclick="answer(this,'q4',false)">③ 栄養素が少ない</button>
-      <button class="opt-btn" onclick="answer(this,'q4',false)">④ 色が悪い</button>
+      <button class="opt-btn" onclick="answer(this,'q4',false)">① 食文化</button>
+      <button class="opt-btn" onclick="answer(this,'q4',false)">② 伝統芸能</button>
+      <button class="opt-btn" onclick="answer(this,'q4',true)">③ 世界有数の鉄道システム（定刻通りの到着）</button>
+      <button class="opt-btn" onclick="answer(this,'q4',false)">④ 最先端のテクノロジー</button>
     </div>
     <div class="feedback" id="q4-feedback"></div>
   </div>
-
   <div class="quiz-card" id="q5">
-    <div class="quiz-q"><span class="quiz-num">Q5.</span> 将来、オーガニック食品の価格が下がる可能性があるのはなぜですか？</div>
+    <div class="quiz-q"><span class="quiz-num">Q5.</span> 真のグローバル市民になるために必要なことは？</div>
     <div class="options">
-      <button class="opt-btn" onclick="answer(this,'q5',false)">① 需要が減るから</button>
-      <button class="opt-btn" onclick="answer(this,'q5',false)">② 化学農薬の使用が解禁されるから</button>
-      <button class="opt-btn" onclick="answer(this,'q5',true)">③ 有機農業が普及し、政府の補助も進むから</button>
-      <button class="opt-btn" onclick="answer(this,'q5',false)">④ 輸入量が増えるから</button>
+      <button class="opt-btn" onclick="answer(this,'q5',false)">① 英語を完璧にマスターすること</button>
+      <button class="opt-btn" onclick="answer(this,'q5',false)">② 海外に移住すること</button>
+      <button class="opt-btn" onclick="answer(this,'q5',true)">③ 自国を十分に知り、文化の違いへの感受性を身につけること</button>
+      <button class="opt-btn" onclick="answer(this,'q5',false)">④ 外国の文化だけをひたすら学ぶこと</button>
     </div>
     <div class="feedback" id="q5-feedback"></div>
   </div>
-
   <div class="quiz-result" id="quiz-result">
     <div class="result-score" id="result-score"></div>
     <div class="result-msg" id="result-msg"></div>
@@ -347,7 +299,6 @@
   </div>
 </div>
 
-<!-- STEP 4 Flashcards -->
 <div class="step-content" id="step4">
   <div class="fc-header">
     <h2>🃏 熟語フラッシュカード</h2>
@@ -355,7 +306,6 @@
   </div>
   <div class="fc-progress-bar"><div class="fc-progress-fill" id="fc-progress" style="width:0%"></div></div>
   <div class="fc-counter" id="fc-counter">1 / 10</div>
-
   <div class="flashcard-wrap" onclick="flipCard()">
     <div class="flashcard" id="flashcard">
       <div class="card-face card-front">
@@ -371,13 +321,11 @@
     </div>
   </div>
   <div class="placeholder"></div>
-
   <div class="fc-btns">
     <button class="fc-btn wrong" onclick="markCard(false)">✗ もう一度</button>
     <button class="fc-btn correct" onclick="markCard(true)">✓ 覚えた！</button>
   </div>
   <button class="fc-shuffle" onclick="shuffleCards()">🔀 シャッフル</button>
-
   <div class="fc-complete" id="fc-complete">
     <h3>🎉 完了！</h3>
     <p id="fc-complete-msg"></p>
@@ -386,122 +334,65 @@
 </div>
 
 <script>
-// Step navigation
 function showStep(n) {
   document.querySelectorAll('.step-content').forEach(el => el.classList.remove('active'));
   document.querySelectorAll('.step-btn').forEach(el => el.classList.remove('active'));
   document.getElementById('step' + n).classList.add('active');
   document.querySelectorAll('.step-btn')[n-1].classList.add('active');
 }
-
-// Quiz
-let quizScore = 0;
-let quizAnswered = 0;
-const totalQ = 5;
-
+let quizScore = 0, quizAnswered = 0;
 function answer(btn, qid, correct) {
   const card = document.getElementById(qid);
   const btns = card.querySelectorAll('.opt-btn');
   const feedback = document.getElementById(qid + '-feedback');
   btns.forEach(b => b.classList.add('disabled'));
-  if (correct) {
-    btn.classList.add('correct');
-    feedback.textContent = '✅ 正解！';
-    feedback.className = 'feedback correct';
-    quizScore++;
-  } else {
-    btn.classList.add('wrong');
-    feedback.textContent = '❌ 不正解。正しい答えを確認しよう。';
-    feedback.className = 'feedback wrong';
-    btns.forEach(b => { if (b.onclick.toString().includes('true')) b.classList.add('correct'); });
-  }
+  if (correct) { btn.classList.add('correct'); feedback.textContent = '✅ 正解！'; feedback.className = 'feedback correct'; quizScore++; }
+  else { btn.classList.add('wrong'); feedback.textContent = '❌ 不正解。正しい答えを確認しよう。'; feedback.className = 'feedback wrong'; btns.forEach(b => { if (b.onclick.toString().includes('true')) b.classList.add('correct'); }); }
   quizAnswered++;
-  if (quizAnswered === totalQ) {
-    setTimeout(() => {
-      const result = document.getElementById('quiz-result');
-      result.style.display = 'block';
-      document.getElementById('result-score').textContent = quizScore + ' / ' + totalQ;
-      const msgs = ['もう一度復習しよう！', 'もう少し！', 'いい調子！', 'よくできました！', '満点！素晴らしい！'];
-      document.getElementById('result-msg').textContent = msgs[quizScore] || msgs[4];
-      result.scrollIntoView({behavior:'smooth'});
-    }, 600);
-  }
+  if (quizAnswered === 5) { setTimeout(() => { const r = document.getElementById('quiz-result'); r.style.display = 'block'; document.getElementById('result-score').textContent = quizScore + ' / 5'; document.getElementById('result-msg').textContent = ['もう一度復習しよう！','もう少し！','いい調子！','よくできました！','満点！素晴らしい！'][quizScore]; r.scrollIntoView({behavior:'smooth'}); }, 600); }
 }
-
 function retryQuiz() {
   quizScore = 0; quizAnswered = 0;
   document.getElementById('quiz-result').style.display = 'none';
-  ['q1','q2','q3','q4','q5'].forEach(qid => {
-    const card = document.getElementById(qid);
-    card.querySelectorAll('.opt-btn').forEach(b => {
-      b.classList.remove('correct','wrong','disabled');
-    });
-    const fb = document.getElementById(qid + '-feedback');
-    fb.className = 'feedback';
-    fb.textContent = '';
-  });
+  ['q1','q2','q3','q4','q5'].forEach(qid => { document.getElementById(qid).querySelectorAll('.opt-btn').forEach(b => b.classList.remove('correct','wrong','disabled')); const fb = document.getElementById(qid+'-feedback'); fb.className='feedback'; fb.textContent=''; });
   window.scrollTo({top: document.getElementById('step3').offsetTop - 60, behavior:'smooth'});
 }
-
-// Flashcards
 const idioms = [
-  { en: 'rather than ~', ja: '〜よりもむしろ', ex: 'Use natural methods rather than chemicals.' },
-  { en: 'in addition', ja: 'さらに、加えて', ex: 'In addition, it helps the environment.' },
-  { en: 'on the other hand', ja: '一方で', ex: 'On the other hand, it is expensive.' },
-  { en: 'as a result', ja: 'その結果', ex: 'As a result, not everyone can afford it.' },
-  { en: 'tend to ~', ja: '〜する傾向がある', ex: 'Organic food tends to spoil faster.' },
-  { en: 'be aware of ~', ja: '〜を意識している', ex: 'People are aware of health issues.' },
-  { en: 'despite ~', ja: '〜にもかかわらず', ex: 'Despite the cost, demand is growing.' },
-  { en: 'afford to ~', ja: '〜する余裕がある', ex: 'Not everyone can afford to buy it.' },
-  { en: 'First, ... Second, ...', ja: '第一に…第二に…', ex: 'First, it is healthy. Second, it is eco-friendly.' },
-  { en: 'moreover', ja: 'さらに、その上', ex: 'Moreover, it may contain more nutrients.' },
+  { en: 'happen to do', ja: 'たまたま〜する；偶然〜する', ex: 'If you happened to be asked about Japan...' },
+  { en: 'be confronted with ~', ja: '〜に直面している', ex: 'You were confronted with the question.' },
+  { en: 'a couple of ~', ja: '2、3の；いくつかの', ex: 'Do a couple of things come to mind?' },
+  { en: 'figure out ~', ja: '〜を考え出す；〜を理解する', ex: 'You need time to figure out what to say.' },
+  { en: 'up to date', ja: '最新の；現代的な', ex: 'Is what you know up to date?' },
+  { en: 'It is one thing to A, but B is quite another.', ja: 'AとBはまったく別のことだ', ex: 'Visiting is one thing, but living there is quite another.' },
+  { en: 'be ready for ~', ja: '〜の準備ができている', ex: 'They are not ready for questions about Japan.' },
+  { en: 'in return for ~', ja: '〜のお返しに；〜と引き換えに', ex: 'In return for answering their questions, they ask about Japan.' },
+  { en: 'differ from ~', ja: '〜と異なる', ex: 'How Japan differs from their country.' },
+  { en: 'in fact', ja: '実は；事実', ex: 'In fact, only when we know our country well...' },
+  { en: 'it is not until ~ that ...', ja: '〜して初めて…する', ex: 'It is not until we achieve sensitivity that we appreciate cultures.' },
+  { en: 'focus on ~', ja: '〜に集中する；〜に焦点を当てる', ex: 'Only then can we focus on becoming global citizens.' },
+  { en: 'be famous for ~', ja: '〜で有名である', ex: 'Japan is famous for its world-class train systems.' },
+  { en: 'think highly of ~', ja: '〜を高く評価する', ex: 'Many people think highly of Japan\'s trains.' },
+  { en: 'on schedule', ja: '予定通りに', ex: 'The trains arrive precisely on schedule.' },
 ];
-
-let cards = [...idioms];
-let currentIdx = 0;
-let correctCount = 0;
-
+let cards = [...idioms], currentIdx = 0, correctCount = 0;
 function renderCard() {
-  const card = cards[currentIdx];
-  document.getElementById('card-en').textContent = card.en;
-  document.getElementById('card-ja').textContent = card.ja;
-  document.getElementById('card-ex').textContent = card.ex;
+  const c = cards[currentIdx];
+  document.getElementById('card-en').textContent = c.en;
+  document.getElementById('card-ja').textContent = c.ja;
+  document.getElementById('card-ex').textContent = c.ex;
   document.getElementById('flashcard').classList.remove('flipped');
-  document.getElementById('fc-counter').textContent = (currentIdx + 1) + ' / ' + cards.length;
-  document.getElementById('fc-progress').style.width = (currentIdx / cards.length * 100) + '%';
+  document.getElementById('fc-counter').textContent = (currentIdx+1) + ' / ' + cards.length;
+  document.getElementById('fc-progress').style.width = (currentIdx/cards.length*100) + '%';
 }
-
-function flipCard() {
-  document.getElementById('flashcard').classList.toggle('flipped');
-}
-
+function flipCard() { document.getElementById('flashcard').classList.toggle('flipped'); }
 function markCard(correct) {
   if (correct) correctCount++;
   currentIdx++;
-  if (currentIdx >= cards.length) {
-    document.getElementById('fc-progress').style.width = '100%';
-    document.getElementById('fc-complete').style.display = 'block';
-    document.getElementById('fc-complete-msg').textContent =
-      cards.length + '枚中' + correctCount + '枚覚えました！' + (correctCount === cards.length ? '🎉 パーフェクト！' : 'もう一度挑戦してみよう！');
-  } else {
-    renderCard();
-  }
+  if (currentIdx >= cards.length) { document.getElementById('fc-progress').style.width='100%'; document.getElementById('fc-complete').style.display='block'; document.getElementById('fc-complete-msg').textContent = cards.length+'枚中'+correctCount+'枚覚えました！'+(correctCount===cards.length?'🎉 パーフェクト！':'もう一度挑戦してみよう！'); }
+  else renderCard();
 }
-
-function shuffleCards() {
-  cards = [...idioms].sort(() => Math.random() - 0.5);
-  currentIdx = 0; correctCount = 0;
-  document.getElementById('fc-complete').style.display = 'none';
-  renderCard();
-}
-
-function restartCards() {
-  cards = [...idioms];
-  currentIdx = 0; correctCount = 0;
-  document.getElementById('fc-complete').style.display = 'none';
-  renderCard();
-}
-
+function shuffleCards() { cards=[...idioms].sort(()=>Math.random()-0.5); currentIdx=0; correctCount=0; document.getElementById('fc-complete').style.display='none'; renderCard(); }
+function restartCards() { cards=[...idioms]; currentIdx=0; correctCount=0; document.getElementById('fc-complete').style.display='none'; renderCard(); }
 renderCard();
 </script>
 </body>
